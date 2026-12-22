@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}{{ page_title }} · InternTrack{% endblock %}{% block content %}
+<div class="form-page"><a class="back-link" href="{{ url_for('dashboard') }}">← Back to dashboard</a><p class="eyebrow">APPLICATION DETAILS</p><h1>{{ page_title }}</h1><p class="subhead">Capture the important details now. You can update them anytime.</p>
+<form class="application-form" method="post"><div class="form-grid">
+  <label>Company name <span>*</span><input name="company" required maxlength="120" value="{{ application.get('company', '') }}" placeholder="e.g. Acme Technologies"></label>
+  <label>Role title <span>*</span><input name="role" required maxlength="120" value="{{ application.get('role', '') }}" placeholder="e.g. Python Developer Intern"></label>
+  <label>Location<input name="location" maxlength="120" value="{{ application.get('location', '') }}" placeholder="Remote / Ahmedabad"></label>
+  <label>Job posting link<input name="job_url" type="url" value="{{ application.get('job_url', '') }}" placeholder="https://..."></label>
+  <label>Status<select name="status">{% for item in statuses %}<option value="{{ item }}" {% if application.get('status', 'Saved') == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+  <label>Applied on<input name="applied_on" type="date" value="{{ application.get('applied_on', '') }}"></label>
+  <label>Follow-up date<input name="follow_up" type="date" value="{{ application.get('follow_up', '') }}"><small>Set a reminder date so an opportunity doesn't slip away.</small></label>
+  <label class="full-field">Notes<textarea name="notes" rows="4" maxlength="2000" placeholder="Contact person, interview notes, next steps...">{{ application.get('notes', '') }}</textarea></label>
+</div><div class="form-actions"><a class="button secondary" href="{{ url_for('dashboard') }}">Cancel</a><button class="button primary" type="submit">Save application</button></div></form></div>{% endblock %}
