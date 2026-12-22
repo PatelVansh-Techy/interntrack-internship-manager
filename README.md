@@ -4,7 +4,7 @@ A responsive student portfolio app for organising internship applications. Built
 
 ## Features
 - Add, edit and delete applications.
-- Track Applied, Shortlisted, Interview, Rejected and Offer stages.
+- Track Saved, Applied, Shortlisted, Interview, Rejected and Offer stages.
 - Dashboard metrics for total applications, interviews, shortlists and offers.
 - Search by company or role; filter by status.
 - Follow-up dates with due/overdue reminders.
